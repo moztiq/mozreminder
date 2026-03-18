@@ -18,14 +18,14 @@
 
 ## Phase 2 — Frontend 최소 연동
 
-- [ ] 2-1. `frontend/` Next.js 프로젝트 생성 (App Router, TypeScript, Tailwind)
-- [ ] 2-2. `lib/api.ts` — Backend API 호출 유틸 (fetch wrapper)
-- [ ] 2-3. `components/ReminderItem.tsx` — 리마인더 항목 컴포넌트
-- [ ] 2-4. `app/page.tsx` — 리마인더 목록 표시
-- [ ] 2-5. `app/page.tsx` — 제목 입력 → 리마인더 추가
-- [ ] 2-6. `app/page.tsx` — 체크박스 → 완료 토글
-- [ ] 2-7. `app/page.tsx` — 삭제 버튼
-- [ ] 2-8. Backend + Frontend 연동 동작 확인
+- [x] 2-1. `frontend/` Next.js 프로젝트 생성 (App Router, TypeScript, Tailwind)
+- [x] 2-2. `lib/api.ts` — Backend API 호출 유틸 (fetch wrapper)
+- [x] 2-3. `components/ReminderItem.tsx` — 리마인더 항목 컴포넌트
+- [x] 2-4. `app/page.tsx` — 리마인더 목록 표시
+- [x] 2-5. `app/page.tsx` — 제목 입력 → 리마인더 추가
+- [x] 2-6. `app/page.tsx` — 체크박스 → 완료 토글
+- [x] 2-7. `app/page.tsx` — 삭제 버튼
+- [x] 2-8. Backend + Frontend 연동 동작 확인
 
 ---
 
