@@ -41,6 +41,10 @@ public class Reminder {
 
 	private LocalDateTime completedAt;
 
+	@ManyToOne(fetch = FetchType.LAZY)
+	@JoinColumn(name = "list_id")
+	private ReminderList reminderList;
+
 	@CreatedDate
 	@Column(updatable = false)
 	private LocalDateTime createdAt;

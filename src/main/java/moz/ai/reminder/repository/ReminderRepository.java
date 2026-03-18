@@ -13,4 +13,6 @@ public interface ReminderRepository extends JpaRepository<Reminder, Long> {
 	List<Reminder> findByDueDateAndIsCompleted(LocalDate dueDate, boolean isCompleted);
 
 	List<Reminder> findByDueDateIsNotNullAndIsCompletedOrderByDueDateAsc(boolean isCompleted);
+
+	List<Reminder> findByReminderListId(Long listId);
 }

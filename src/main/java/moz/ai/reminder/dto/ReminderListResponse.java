@@ -18,8 +18,12 @@ public class ReminderListResponse {
 	private boolean isDefault;
 	private LocalDateTime createdAt;
 	private LocalDateTime updatedAt;
+	private long reminderCount;
 
 	public static ReminderListResponse from(ReminderList entity) {
+		long count = entity.getReminders() != null
+				? entity.getReminders().stream().filter(r -> !r.isCompleted()).count()
+				: 0;
 		return ReminderListResponse.builder()
 				.id(entity.getId())
 				.name(entity.getName())
@@ -27,6 +31,7 @@ public class ReminderListResponse {
 				.isDefault(entity.isDefault())
 				.createdAt(entity.getCreatedAt())
 				.updatedAt(entity.getUpdatedAt())
+				.reminderCount(count)
 				.build();
 	}
 }

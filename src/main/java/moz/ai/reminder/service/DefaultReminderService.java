@@ -3,8 +3,10 @@ package moz.ai.reminder.service;
 import lombok.RequiredArgsConstructor;
 import moz.ai.reminder.domain.Priority;
 import moz.ai.reminder.domain.Reminder;
+import moz.ai.reminder.domain.ReminderList;
 import moz.ai.reminder.dto.ReminderRequest;
 import moz.ai.reminder.dto.ReminderResponse;
+import moz.ai.reminder.repository.ReminderListRepository;
 import moz.ai.reminder.repository.ReminderRepository;
 import moz.ai.reminder.service.ports.inp.ReminderService;
 import org.springframework.stereotype.Service;
@@ -20,10 +22,18 @@ import java.util.List;
 public class DefaultReminderService implements ReminderService {
 
 	private final ReminderRepository reminderRepository;
+	private final ReminderListRepository reminderListRepository;
 
 	@Override
 	public List<ReminderResponse> findAll() {
 		return reminderRepository.findAll().stream()
+				.map(ReminderResponse::from)
+				.toList();
+	}
+
+	@Override
+	public List<ReminderResponse> findByListId(Long listId) {
+		return reminderRepository.findByReminderListId(listId).stream()
 				.map(ReminderResponse::from)
 				.toList();
 	}
@@ -65,6 +75,11 @@ public class DefaultReminderService implements ReminderService {
 				.dueDate(request.getDueDate())
 				.priority(request.getPriority() != null ? request.getPriority() : Priority.NONE)
 				.build();
+		if (request.getListId() != null) {
+			ReminderList list = reminderListRepository.findById(request.getListId())
+					.orElseThrow(() -> new IllegalArgumentException("리스트를 찾을 수 없습니다. id=" + request.getListId()));
+			entity.setReminderList(list);
+		}
 		return ReminderResponse.from(reminderRepository.save(entity));
 	}
 

@@ -23,6 +23,7 @@ public class ReminderResponse {
 	private LocalDateTime completedAt;
 	private LocalDateTime createdAt;
 	private LocalDateTime updatedAt;
+	private Long listId;
 
 	public static ReminderResponse from(Reminder entity) {
 		return ReminderResponse.builder()
@@ -35,6 +36,7 @@ public class ReminderResponse {
 				.completedAt(entity.getCompletedAt())
 				.createdAt(entity.getCreatedAt())
 				.updatedAt(entity.getUpdatedAt())
+				.listId(entity.getReminderList() != null ? entity.getReminderList().getId() : null)
 				.build();
 	}
 }

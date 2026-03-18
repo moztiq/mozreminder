@@ -52,24 +52,24 @@
 ## Phase 4 — 리스트(ReminderList) 기능
 
 ### Backend
-- [ ] 4-1. `ReminderList` Entity 생성 (`id`, `name`, `color`, `isDefault`, `createdAt`, `updatedAt`)
-- [ ] 4-2. `Reminder` ↔ `ReminderList` 연관관계 설정 (`@ManyToOne`)
-- [ ] 4-3. `ReminderListRepository` 생성
-- [ ] 4-4. `ReminderListService` 생성
-- [ ] 4-5. `ReminderListController` — `GET /api/lists` (리마인더 카운트 포함)
-- [ ] 4-6. `ReminderListController` — `POST /api/lists`
-- [ ] 4-7. `ReminderListController` — `PUT /api/lists/{id}`
-- [ ] 4-8. `ReminderListController` — `DELETE /api/lists/{id}` (기본 리스트 삭제 방지)
-- [ ] 4-9. `ReminderController` — `?listId=` 필터 추가
-- [ ] 4-10. `data.sql` — 기본 리스트 "미리 알림" 초기 데이터
-- [ ] 4-11. `ReminderListRequest` / `ReminderListResponse` DTO
+- [x] 4-1. `ReminderList` Entity 생성 (`id`, `name`, `color`, `isDefault`, `createdAt`, `updatedAt`)
+- [x] 4-2. `Reminder` ↔ `ReminderList` 연관관계 설정 (`@ManyToOne`)
+- [x] 4-3. `ReminderListRepository` 생성
+- [x] 4-4. `ReminderListService` 생성
+- [x] 4-5. `ReminderListController` — `GET /api/lists` (리마인더 카운트 포함)
+- [x] 4-6. `ReminderListController` — `POST /api/lists`
+- [x] 4-7. `ReminderListController` — `PUT /api/lists/{id}`
+- [x] 4-8. `ReminderListController` — `DELETE /api/lists/{id}` (기본 리스트 삭제 방지)
+- [x] 4-9. `ReminderController` — `?listId=` 필터 추가
+- [x] 4-10. `data.sql` — 기본 리스트 "미리 알림" 초기 데이터
+- [x] 4-11. `ReminderListRequest` / `ReminderListResponse` DTO
 
 ### Frontend
-- [ ] 4-12. `Sidebar.tsx` — 리스트 목록 표시
-- [ ] 4-13. 리스트 선택 → 해당 리스트 리마인더만 표시
-- [ ] 4-14. `ListForm.tsx` — 리스트 추가/편집 (이름 입력)
-- [ ] 4-15. `ColorPicker.tsx` — 색상 팔레트 (11색)
-- [ ] 4-16. 2-column 레이아웃 (사이드바 280px + 메인)
+- [x] 4-12. `Sidebar.tsx` — 리스트 목록 표시
+- [x] 4-13. 리스트 선택 → 해당 리스트 리마인더만 표시
+- [x] 4-14. `ListForm.tsx` — 리스트 추가/편집 (이름 입력)
+- [x] 4-15. `ColorPicker.tsx` — 색상 팔레트 (11색)
+- [x] 4-16. 2-column 레이아웃 (사이드바 280px + 메인)
 
 ---
 

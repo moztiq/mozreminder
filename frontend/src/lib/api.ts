@@ -12,6 +12,7 @@ export interface Reminder {
   completedAt: string | null;
   createdAt: string;
   updatedAt: string;
+  listId: number | null;
 }
 
 export interface ReminderRequest {
@@ -19,10 +20,28 @@ export interface ReminderRequest {
   memo?: string;
   dueDate?: string;
   priority?: Priority;
+  listId?: number;
 }
 
-export async function fetchReminders(): Promise<Reminder[]> {
-  const res = await fetch(`${API_BASE}/reminders`);
+export interface ReminderList {
+  id: number;
+  name: string;
+  color: string;
+  default: boolean;
+  reminderCount: number;
+  createdAt: string;
+  updatedAt: string;
+}
+
+export interface ReminderListRequest {
+  name: string;
+  color?: string;
+}
+
+// Reminder API
+export async function fetchReminders(listId?: number): Promise<Reminder[]> {
+  const params = listId ? `?listId=${listId}` : '';
+  const res = await fetch(`${API_BASE}/reminders${params}`);
   return res.json();
 }
 
@@ -52,7 +71,33 @@ export async function toggleReminder(id: number): Promise<Reminder> {
 }
 
 export async function deleteReminder(id: number): Promise<void> {
-  await fetch(`${API_BASE}/reminders/${id}`, {
-    method: 'DELETE',
+  await fetch(`${API_BASE}/reminders/${id}`, { method: 'DELETE' });
+}
+
+// ReminderList API
+export async function fetchLists(): Promise<ReminderList[]> {
+  const res = await fetch(`${API_BASE}/lists`);
+  return res.json();
+}
+
+export async function createList(request: ReminderListRequest): Promise<ReminderList> {
+  const res = await fetch(`${API_BASE}/lists`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(request),
   });
+  return res.json();
+}
+
+export async function updateList(id: number, request: ReminderListRequest): Promise<ReminderList> {
+  const res = await fetch(`${API_BASE}/lists/${id}`, {
+    method: 'PUT',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(request),
+  });
+  return res.json();
+}
+
+export async function deleteList(id: number): Promise<void> {
+  await fetch(`${API_BASE}/lists/${id}`, { method: 'DELETE' });
 }

@@ -19,7 +19,11 @@ public class ReminderController {
 
 	@GetMapping
 	public ResponseEntity<List<ReminderResponse>> findAll(
+			@RequestParam(required = false) Long listId,
 			@RequestParam(required = false) Boolean completed) {
+		if (listId != null) {
+			return ResponseEntity.ok(reminderService.findByListId(listId));
+		}
 		if (completed != null) {
 			return ResponseEntity.ok(reminderService.findByCompleted(completed));
 		}

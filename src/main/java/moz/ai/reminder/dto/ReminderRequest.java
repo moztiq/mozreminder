@@ -18,4 +18,5 @@ public class ReminderRequest {
 	private String memo;
 	private LocalDate dueDate;
 	private Priority priority;
+	private Long listId;
 }

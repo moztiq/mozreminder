@@ -7,6 +7,8 @@ import org.springframework.data.annotation.LastModifiedDate;
 import org.springframework.data.jpa.domain.support.AuditingEntityListener;
 
 import java.time.LocalDateTime;
+import java.util.ArrayList;
+import java.util.List;
 
 @Entity
 @Table(name = "reminder_list")
@@ -32,6 +34,10 @@ public class ReminderList {
 	@Column(nullable = false)
 	@Builder.Default
 	private boolean isDefault = false;
+
+	@OneToMany(mappedBy = "reminderList", cascade = CascadeType.ALL, orphanRemoval = true)
+	@Builder.Default
+	private List<Reminder> reminders = new ArrayList<>();
 
 	@CreatedDate
 	@Column(updatable = false)
