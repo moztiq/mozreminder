@@ -1,0 +1,178 @@
+openapi: 3.1.0
+info:
+  title: MozReminder API
+  description: Apple Reminders 웹 클론 REST API
+  version: 1.0.0
+
+servers:
+  - url: http://localhost:8080
+    description: Local development server
+
+paths:
+  /api/lists:
+    get:
+      summary: 전체 리스트 조회
+      operationId: findAllLists
+      tags:
+        - ReminderList
+      responses:
+        '200':
+          description: 리스트 목록 반환
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/ReminderListResponse'
+
+    post:
+      summary: 리스트 생성
+      operationId: createList
+      tags:
+        - ReminderList
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ReminderListRequest'
+      responses:
+        '201':
+          description: 리스트 생성 성공
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ReminderListResponse'
+
+  /api/lists/{id}:
+    parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: integer
+          format: int64
+        description: 리스트 ID
+
+    get:
+      summary: 리스트 단건 조회
+      operationId: findListById
+      tags:
+        - ReminderList
+      responses:
+        '200':
+          description: 리스트 반환
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ReminderListResponse'
+        '404':
+          description: 리스트를 찾을 수 없음
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+    put:
+      summary: 리스트 수정
+      operationId: updateList
+      tags:
+        - ReminderList
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ReminderListRequest'
+      responses:
+        '200':
+          description: 리스트 수정 성공
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ReminderListResponse'
+        '404':
+          description: 리스트를 찾을 수 없음
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+    delete:
+      summary: 리스트 삭제
+      operationId: deleteList
+      tags:
+        - ReminderList
+      responses:
+        '204':
+          description: 리스트 삭제 성공
+        '404':
+          description: 리스트를 찾을 수 없음
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '409':
+          description: 기본 리스트는 삭제 불가
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+components:
+  schemas:
+    ReminderListRequest:
+      type: object
+      required:
+        - name
+      properties:
+        name:
+          type: string
+          description: 리스트 이름
+          example: 쇼핑
+        color:
+          type: string
+          description: 리스트 색상 (hex)
+          default: '#007AFF'
+          example: '#FF3B30'
+
+    ReminderListResponse:
+      type: object
+      properties:
+        id:
+          type: integer
+          format: int64
+          description: 리스트 ID
+          example: 1
+        name:
+          type: string
+          description: 리스트 이름
+          example: 쇼핑
+        color:
+          type: string
+          description: 리스트 색상 (hex)
+          example: '#FF3B30'
+        isDefault:
+          type: boolean
+          description: 기본 리스트 여부
+          example: false
+        createdAt:
+          type: string
+          format: date-time
+          description: 생성 시각
+        updatedAt:
+          type: string
+          format: date-time
+          description: 수정 시각
+
+    ErrorResponse:
+      type: object
+      properties:
+        status:
+          type: integer
+          description: HTTP 상태 코드
+          example: 404
+        message:
+          type: string
+          description: 에러 메시지
+          example: 리스트를 찾을 수 없습니다. id=99
