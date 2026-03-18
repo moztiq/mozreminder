@@ -18,8 +18,22 @@ public class ReminderController {
 	private final ReminderService reminderService;
 
 	@GetMapping
-	public ResponseEntity<List<ReminderResponse>> findAll() {
+	public ResponseEntity<List<ReminderResponse>> findAll(
+			@RequestParam(required = false) Boolean completed) {
+		if (completed != null) {
+			return ResponseEntity.ok(reminderService.findByCompleted(completed));
+		}
 		return ResponseEntity.ok(reminderService.findAll());
+	}
+
+	@GetMapping("/today")
+	public ResponseEntity<List<ReminderResponse>> findToday() {
+		return ResponseEntity.ok(reminderService.findToday());
+	}
+
+	@GetMapping("/scheduled")
+	public ResponseEntity<List<ReminderResponse>> findScheduled() {
+		return ResponseEntity.ok(reminderService.findScheduled());
 	}
 
 	@GetMapping("/{id}")

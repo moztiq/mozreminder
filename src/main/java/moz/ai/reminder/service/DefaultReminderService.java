@@ -1,6 +1,7 @@
 package moz.ai.reminder.service;
 
 import lombok.RequiredArgsConstructor;
+import moz.ai.reminder.domain.Priority;
 import moz.ai.reminder.domain.Reminder;
 import moz.ai.reminder.dto.ReminderRequest;
 import moz.ai.reminder.dto.ReminderResponse;
@@ -9,6 +10,8 @@ import moz.ai.reminder.service.ports.inp.ReminderService;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.time.LocalDate;
+import java.time.LocalDateTime;
 import java.util.List;
 
 @Service
@@ -26,6 +29,27 @@ public class DefaultReminderService implements ReminderService {
 	}
 
 	@Override
+	public List<ReminderResponse> findByCompleted(boolean completed) {
+		return reminderRepository.findByIsCompleted(completed).stream()
+				.map(ReminderResponse::from)
+				.toList();
+	}
+
+	@Override
+	public List<ReminderResponse> findToday() {
+		return reminderRepository.findByDueDateAndIsCompleted(LocalDate.now(), false).stream()
+				.map(ReminderResponse::from)
+				.toList();
+	}
+
+	@Override
+	public List<ReminderResponse> findScheduled() {
+		return reminderRepository.findByDueDateIsNotNullAndIsCompletedOrderByDueDateAsc(false).stream()
+				.map(ReminderResponse::from)
+				.toList();
+	}
+
+	@Override
 	public ReminderResponse findById(Long id) {
 		Reminder entity = reminderRepository.findById(id)
 				.orElseThrow(() -> new IllegalArgumentException("리마인더를 찾을 수 없습니다. id=" + id));
@@ -37,6 +61,9 @@ public class DefaultReminderService implements ReminderService {
 	public ReminderResponse create(ReminderRequest request) {
 		Reminder entity = Reminder.builder()
 				.title(request.getTitle())
+				.memo(request.getMemo())
+				.dueDate(request.getDueDate())
+				.priority(request.getPriority() != null ? request.getPriority() : Priority.NONE)
 				.build();
 		return ReminderResponse.from(reminderRepository.save(entity));
 	}
@@ -47,6 +74,11 @@ public class DefaultReminderService implements ReminderService {
 		Reminder entity = reminderRepository.findById(id)
 				.orElseThrow(() -> new IllegalArgumentException("리마인더를 찾을 수 없습니다. id=" + id));
 		entity.setTitle(request.getTitle());
+		entity.setMemo(request.getMemo());
+		entity.setDueDate(request.getDueDate());
+		if (request.getPriority() != null) {
+			entity.setPriority(request.getPriority());
+		}
 		return ReminderResponse.from(entity);
 	}
 
@@ -56,6 +88,7 @@ public class DefaultReminderService implements ReminderService {
 		Reminder entity = reminderRepository.findById(id)
 				.orElseThrow(() -> new IllegalArgumentException("리마인더를 찾을 수 없습니다. id=" + id));
 		entity.setCompleted(!entity.isCompleted());
+		entity.setCompletedAt(entity.isCompleted() ? LocalDateTime.now() : null);
 		return ReminderResponse.from(entity);
 	}
 

@@ -1,12 +1,12 @@
 'use client';
 
 import { useState, useEffect } from 'react';
-import { Reminder, fetchReminders, createReminder, toggleReminder, deleteReminder } from '@/lib/api';
+import { Reminder, ReminderRequest, fetchReminders, createReminder, updateReminder, toggleReminder, deleteReminder } from '@/lib/api';
 import ReminderItem from '@/components/ReminderItem';
+import AddReminder from '@/components/AddReminder';
 
 export default function Home() {
   const [reminders, setReminders] = useState<Reminder[]>([]);
-  const [newTitle, setNewTitle] = useState('');
 
   useEffect(() => {
     loadReminders();
@@ -17,11 +17,13 @@ export default function Home() {
     setReminders(data);
   }
 
-  async function handleCreate(e: React.FormEvent) {
-    e.preventDefault();
-    if (!newTitle.trim()) return;
-    await createReminder({ title: newTitle.trim() });
-    setNewTitle('');
+  async function handleCreate(request: ReminderRequest) {
+    await createReminder(request);
+    await loadReminders();
+  }
+
+  async function handleUpdate(id: number, request: ReminderRequest) {
+    await updateReminder(id, request);
     await loadReminders();
   }
 
@@ -52,26 +54,13 @@ export default function Home() {
                 reminder={reminder}
                 onToggle={handleToggle}
                 onDelete={handleDelete}
+                onUpdate={handleUpdate}
               />
             ))
           )}
         </div>
 
-        <form onSubmit={handleCreate} className="mt-4 flex gap-2">
-          <input
-            type="text"
-            value={newTitle}
-            onChange={(e) => setNewTitle(e.target.value)}
-            placeholder="새로운 미리 알림"
-            className="flex-1 px-4 py-3 rounded-xl border border-gray-200 bg-white text-gray-900 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
-          />
-          <button
-            type="submit"
-            className="px-6 py-3 bg-blue-500 text-white rounded-xl font-medium hover:bg-blue-600 transition-colors"
-          >
-            추가
-          </button>
-        </form>
+        <AddReminder onAdd={handleCreate} />
       </div>
     </div>
   );

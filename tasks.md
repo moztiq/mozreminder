@@ -32,20 +32,20 @@
 ## Phase 3 — Reminder 필드 확장
 
 ### Backend
-- [ ] 3-1. `Priority` Enum 생성 (`NONE`, `LOW`, `MEDIUM`, `HIGH`)
-- [ ] 3-2. `Reminder` Entity 필드 추가 (`memo`, `dueDate`, `priority`, `completedAt`, `createdAt`, `updatedAt`)
-- [ ] 3-3. JPA Auditing 설정 (`@EnableJpaAuditing`, `@CreatedDate`, `@LastModifiedDate`)
-- [ ] 3-4. `ReminderRequest` DTO 생성
-- [ ] 3-5. `ReminderResponse` DTO 생성
-- [ ] 3-6. `ReminderService` 도입 (Controller → Service 비즈니스 로직 분리)
-- [ ] 3-7. `GET /api/reminders/today` — 오늘 마감 리마인더 API
-- [ ] 3-8. `GET /api/reminders/scheduled` — 예정된 리마인더 API
-- [ ] 3-9. `GET /api/reminders?completed=true` — 완료 필터 API
+- [x] 3-1. `Priority` Enum 생성 (`NONE`, `LOW`, `MEDIUM`, `HIGH`)
+- [x] 3-2. `Reminder` Entity 필드 추가 (`memo`, `dueDate`, `priority`, `completedAt`, `createdAt`, `updatedAt`)
+- [x] 3-3. JPA Auditing 설정 (`@EnableJpaAuditing`, `@CreatedDate`, `@LastModifiedDate`)
+- [x] 3-4. `ReminderRequest` DTO 생성
+- [x] 3-5. `ReminderResponse` DTO 생성
+- [x] 3-6. `ReminderService` 도입 (Controller → Service 비즈니스 로직 분리)
+- [x] 3-7. `GET /api/reminders/today` — 오늘 마감 리마인더 API
+- [x] 3-8. `GET /api/reminders/scheduled` — 예정된 리마인더 API
+- [x] 3-9. `GET /api/reminders?completed=true` — 완료 필터 API
 
 ### Frontend
-- [ ] 3-10. `AddReminder.tsx` — 메모, 날짜, 우선순위 입력 폼
-- [ ] 3-11. `ReminderItem.tsx` — 메모 미리보기, 마감일, 우선순위 표시
-- [ ] 3-12. `ReminderItem.tsx` — 인라인 편집 기능
+- [x] 3-10. `AddReminder.tsx` — 메모, 날짜, 우선순위 입력 폼
+- [x] 3-11. `ReminderItem.tsx` — 메모 미리보기, 마감일, 우선순위 표시
+- [x] 3-12. `ReminderItem.tsx` — 인라인 편집 기능
 
 ---
 

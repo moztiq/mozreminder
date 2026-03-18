@@ -9,6 +9,12 @@ public interface ReminderService {
 
 	List<ReminderResponse> findAll();
 
+	List<ReminderResponse> findByCompleted(boolean completed);
+
+	List<ReminderResponse> findToday();
+
+	List<ReminderResponse> findScheduled();
+
 	ReminderResponse findById(Long id);
 
 	ReminderResponse create(ReminderRequest request);
