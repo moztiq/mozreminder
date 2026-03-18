@@ -2,6 +2,8 @@ const API_BASE = 'http://localhost:8080/api';
 
 export type Priority = 'NONE' | 'LOW' | 'MEDIUM' | 'HIGH';
 
+export type SmartListType = 'today' | 'scheduled' | 'all' | 'completed';
+
 export interface Reminder {
   id: number;
   title: string;
@@ -38,10 +40,33 @@ export interface ReminderListRequest {
   color?: string;
 }
 
+export interface SmartListCounts {
+  today: number;
+  scheduled: number;
+  all: number;
+  completed: number;
+}
+
 // Reminder API
 export async function fetchReminders(listId?: number): Promise<Reminder[]> {
   const params = listId ? `?listId=${listId}` : '';
   const res = await fetch(`${API_BASE}/reminders${params}`);
+  return res.json();
+}
+
+export async function fetchSmartReminders(type: SmartListType): Promise<Reminder[]> {
+  const urlMap: Record<SmartListType, string> = {
+    today: '/reminders/today',
+    scheduled: '/reminders/scheduled',
+    all: '/reminders?completed=false',
+    completed: '/reminders?completed=true',
+  };
+  const res = await fetch(`${API_BASE}${urlMap[type]}`);
+  return res.json();
+}
+
+export async function fetchCounts(): Promise<SmartListCounts> {
+  const res = await fetch(`${API_BASE}/reminders/counts`);
   return res.json();
 }
 
@@ -64,9 +89,7 @@ export async function updateReminder(id: number, request: ReminderRequest): Prom
 }
 
 export async function toggleReminder(id: number): Promise<Reminder> {
-  const res = await fetch(`${API_BASE}/reminders/${id}/toggle`, {
-    method: 'PATCH',
-  });
+  const res = await fetch(`${API_BASE}/reminders/${id}/toggle`, { method: 'PATCH' });
   return res.json();
 }
 

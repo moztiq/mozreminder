@@ -76,16 +76,16 @@
 ## Phase 5 — 스마트 리스트
 
 ### Backend
-- [ ] 5-1. `ReminderRepository` — 오늘 마감 쿼리 메서드
-- [ ] 5-2. `ReminderRepository` — 예정 리마인더 쿼리 메서드 (날짜순 정렬)
-- [ ] 5-3. `ReminderRepository` — 전체/완료 필터 쿼리 메서드
-- [ ] 5-4. 스마트 리스트 카운트 API (`GET /api/reminders/counts`)
+- [x] 5-1. `ReminderRepository` — 오늘 마감 쿼리 메서드
+- [x] 5-2. `ReminderRepository` — 예정 리마인더 쿼리 메서드 (날짜순 정렬)
+- [x] 5-3. `ReminderRepository` — 전체/완료 필터 쿼리 메서드
+- [x] 5-4. 스마트 리스트 카운트 API (`GET /api/reminders/counts`)
 
 ### Frontend
-- [ ] 5-5. `SmartListCard.tsx` — 스마트 리스트 카드 컴포넌트
-- [ ] 5-6. `SmartListGrid.tsx` — 2x2 카드 그리드 배치
-- [ ] 5-7. 카드 클릭 → 필터된 리마인더 목록 표시
-- [ ] 5-8. 카드에 실시간 카운트 표시
+- [x] 5-5. `SmartListCard.tsx` — 스마트 리스트 카드 컴포넌트
+- [x] 5-6. `SmartListGrid.tsx` — 2x2 카드 그리드 배치
+- [x] 5-7. 카드 클릭 → 필터된 리마인더 목록 표시
+- [x] 5-8. 카드에 실시간 카운트 표시
 
 ---
 

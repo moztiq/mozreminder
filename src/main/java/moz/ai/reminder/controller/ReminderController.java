@@ -3,6 +3,7 @@ package moz.ai.reminder.controller;
 import lombok.RequiredArgsConstructor;
 import moz.ai.reminder.dto.ReminderRequest;
 import moz.ai.reminder.dto.ReminderResponse;
+import moz.ai.reminder.dto.SmartListCountResponse;
 import moz.ai.reminder.service.ports.inp.ReminderService;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -28,6 +29,11 @@ public class ReminderController {
 			return ResponseEntity.ok(reminderService.findByCompleted(completed));
 		}
 		return ResponseEntity.ok(reminderService.findAll());
+	}
+
+	@GetMapping("/counts")
+	public ResponseEntity<SmartListCountResponse> getCounts() {
+		return ResponseEntity.ok(reminderService.getCounts());
 	}
 
 	@GetMapping("/today")

@@ -3,26 +3,44 @@
 import { useState, useEffect, useCallback } from 'react';
 import {
   Reminder, ReminderRequest, ReminderList, ReminderListRequest,
-  fetchReminders, createReminder, updateReminder, toggleReminder, deleteReminder,
+  SmartListType, SmartListCounts,
+  fetchReminders, fetchSmartReminders, fetchCounts,
+  createReminder, updateReminder, toggleReminder, deleteReminder,
   fetchLists, createList, deleteList,
 } from '@/lib/api';
 import ReminderItem from '@/components/ReminderItem';
 import AddReminder from '@/components/AddReminder';
 import Sidebar from '@/components/Sidebar';
 
+const smartLabels: Record<SmartListType, string> = {
+  today: '오늘',
+  scheduled: '예정',
+  all: '전체',
+  completed: '완료됨',
+};
+
 export default function Home() {
   const [reminders, setReminders] = useState<Reminder[]>([]);
   const [lists, setLists] = useState<ReminderList[]>([]);
+  const [counts, setCounts] = useState<SmartListCounts>({ today: 0, scheduled: 0, all: 0, completed: 0 });
   const [selectedListId, setSelectedListId] = useState<number | null>(null);
+  const [selectedSmart, setSelectedSmart] = useState<SmartListType | null>(null);
 
   const loadData = useCallback(async () => {
-    const [reminderData, listData] = await Promise.all([
-      fetchReminders(selectedListId ?? undefined),
-      fetchLists(),
-    ]);
-    setReminders(reminderData);
+    const [listData, countData] = await Promise.all([fetchLists(), fetchCounts()]);
     setLists(listData);
-  }, [selectedListId]);
+    setCounts(countData);
+
+    let reminderData: Reminder[];
+    if (selectedSmart) {
+      reminderData = await fetchSmartReminders(selectedSmart);
+    } else if (selectedListId) {
+      reminderData = await fetchReminders(selectedListId);
+    } else {
+      reminderData = await fetchReminders();
+    }
+    setReminders(reminderData);
+  }, [selectedListId, selectedSmart]);
 
   useEffect(() => {
     loadData();
@@ -60,15 +78,30 @@ export default function Home() {
   }
 
   const selectedList = lists.find((l) => l.id === selectedListId);
-  const listName = selectedList?.name || '전체';
-  const listColor = selectedList?.color || '#1C1C1E';
+  let listName: string;
+  let listColor: string;
+  if (selectedSmart) {
+    listName = smartLabels[selectedSmart];
+    listColor = '#1C1C1E';
+  } else if (selectedList) {
+    listName = selectedList.name;
+    listColor = selectedList.color;
+  } else {
+    listName = '전체';
+    listColor = '#1C1C1E';
+  }
+
+  const showAddForm = !selectedSmart || selectedSmart === 'all';
 
   return (
     <div className="flex min-h-screen bg-gray-50">
       <Sidebar
         lists={lists}
+        counts={counts}
         selectedListId={selectedListId}
+        selectedSmart={selectedSmart}
         onSelectList={setSelectedListId}
+        onSelectSmart={setSelectedSmart}
         onCreateList={handleCreateList}
         onDeleteList={handleDeleteList}
       />
@@ -96,7 +129,7 @@ export default function Home() {
           )}
         </div>
 
-        <AddReminder onAdd={handleCreateReminder} />
+        {showAddForm && <AddReminder onAdd={handleCreateReminder} />}
       </main>
     </div>
   );

@@ -6,6 +6,7 @@ import moz.ai.reminder.domain.Reminder;
 import moz.ai.reminder.domain.ReminderList;
 import moz.ai.reminder.dto.ReminderRequest;
 import moz.ai.reminder.dto.ReminderResponse;
+import moz.ai.reminder.dto.SmartListCountResponse;
 import moz.ai.reminder.repository.ReminderListRepository;
 import moz.ai.reminder.repository.ReminderRepository;
 import moz.ai.reminder.service.ports.inp.ReminderService;
@@ -113,5 +114,15 @@ public class DefaultReminderService implements ReminderService {
 		Reminder entity = reminderRepository.findById(id)
 				.orElseThrow(() -> new IllegalArgumentException("리마인더를 찾을 수 없습니다. id=" + id));
 		reminderRepository.delete(entity);
+	}
+
+	@Override
+	public SmartListCountResponse getCounts() {
+		return SmartListCountResponse.builder()
+				.today(reminderRepository.countByDueDateAndIsCompleted(LocalDate.now(), false))
+				.scheduled(reminderRepository.countByDueDateIsNotNullAndIsCompleted(false))
+				.all(reminderRepository.countByIsCompleted(false))
+				.completed(reminderRepository.countByIsCompleted(true))
+				.build();
 	}
 }

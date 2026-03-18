@@ -2,6 +2,7 @@ package moz.ai.reminder.service.ports.inp;
 
 import moz.ai.reminder.dto.ReminderRequest;
 import moz.ai.reminder.dto.ReminderResponse;
+import moz.ai.reminder.dto.SmartListCountResponse;
 
 import java.util.List;
 
@@ -26,4 +27,6 @@ public interface ReminderService {
 	ReminderResponse toggle(Long id);
 
 	void delete(Long id);
+
+	SmartListCountResponse getCounts();
 }
