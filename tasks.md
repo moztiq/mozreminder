@@ -4,15 +4,15 @@
 
 ## Phase 1 — Backend 기본 CRUD
 
-- [ ] 1-1. `Reminder` Entity 생성 (`id`, `title`, `isCompleted`)
-- [ ] 1-2. `ReminderRepository` 생성 (JpaRepository 상속)
-- [ ] 1-3. `ReminderController` — `POST /api/reminders` 생성 API
-- [ ] 1-4. `ReminderController` — `GET /api/reminders` 전체 조회 API
-- [ ] 1-5. `ReminderController` — `PUT /api/reminders/{id}` 수정 API
-- [ ] 1-6. `ReminderController` — `PATCH /api/reminders/{id}/toggle` 완료 토글 API
-- [ ] 1-7. `ReminderController` — `DELETE /api/reminders/{id}` 삭제 API
-- [ ] 1-8. `WebConfig` — CORS 설정 (`localhost:3000` 허용)
-- [ ] 1-9. `./gradlew build` 통과 확인
+- [x] 1-1. `Reminder` Entity 생성 (`id`, `title`, `isCompleted`)
+- [x] 1-2. `ReminderRepository` 생성 (JpaRepository 상속)
+- [x] 1-3. `ReminderController` — `POST /api/reminders` 생성 API
+- [x] 1-4. `ReminderController` — `GET /api/reminders` 전체 조회 API
+- [x] 1-5. `ReminderController` — `PUT /api/reminders/{id}` 수정 API
+- [x] 1-6. `ReminderController` — `PATCH /api/reminders/{id}/toggle` 완료 토글 API
+- [x] 1-7. `ReminderController` — `DELETE /api/reminders/{id}` 삭제 API
+- [x] 1-8. `WebConfig` — CORS 설정 (`localhost:3000` 허용)
+- [x] 1-9. `./gradlew build` 통과 확인
 
 ---
 
